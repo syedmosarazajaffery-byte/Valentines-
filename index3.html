@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff; /* White background */
+            color: #800000; /* Maroon text */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        #name {
+            font-size: 3em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        #question {
+            font-family: 'Great Vibes', cursive; /* Cursive/joining font */
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .buttons {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+        }
+        .button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: 1px solid #800000; /* Maroon border */
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            background-color: #ffffff; /* White buttons for classy look */
+            color: #800000; /* Maroon text */
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .button:hover {
+            background-color: #800000;
+            color: #ffffff;
+        }
+        #yes {
+            position: relative;
+        }
+        #no {
+            position: absolute;
+            left: calc(50% - 60px); /* Initial position */
+            top: 50px; /* Adjust as needed */
+        }
+        #celebration {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            z-index: 10;
+        }
+        #love-message {
+            font-size: 2.5em;
+            font-family: 'Georgia', serif; /* Elegant and simple font */
+            color: #800000;
+            margin-bottom: 20px;
+        }
+        /* Balloon styles */
+        .balloon {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: #ff69b4; /* Pink balloon */
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.8;
+            animation: floatUp 5s linear forwards;
+        }
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 12px;
+            width: 6px;
+            height: 10px;
+            background: #ff69b4;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+        /* Fireworks styles */
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, yellow, orange, red);
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+            box-shadow: 0 0 10px rgba(255, 165, 0, 0.8);
+        }
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(20);
+                opacity: 0;
+            }
+        }
+        @media (max-width: 600px) {
+            #name {
+                font-size: 2.5em;
+            }
+            #question {
+                font-size: 1.5em;
+            }
+            #love-message {
+                font-size: 2em;
+            }
+            .button {
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="name">Laiba</div>
+    <div id="question">will you be my Valentine?</div>
+    <div class="buttons">
+        <button id="yes" class="button">Yes</button>
+        <button id="no" class="button">No</button>
+    </div>
+    <div id="celebration">
+        <div id="love-message">I LOVE YOU LAIBA ❤️</div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yes');
+        const noBtn = document.getElementById('no');
+        const celebration = document.getElementById('celebration');
+        const name = document.getElementById('name');
+        const question = document.getElementById('question');
+        const buttons = document.querySelector('.buttons');
+
+        function moveNoBtn() {
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoBtn);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoBtn();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            // Hide original content
+            name.style.display = 'none';
+            question.style.display = 'none';
+            buttons.style.display = 'none';
+            
+            // Show celebration
+            celebration.style.display = 'flex';
+
+            // Create balloons from bottom to top
+            for (let i = 0; i < 20; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = `${Math.random() * 100}vw`;
+                balloon.style.animationDelay = `${Math.random() * 2}s`;
+                balloon.style.background = Math.random() > 0.5 ? '#ff69b4' : '#ff0000'; // Mix colors
+                document.body.appendChild(balloon);
+                setTimeout(() => balloon.remove(), 7000); // Remove after animation
+            }
+
+            // Create fireworks
+            for (let i = 0; i < 15; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = `${Math.random() * 100}vw`;
+                firework.style.top = `${Math.random() * 100}vh`;
+                firework.style.animationDelay = `${Math.random() * 1}s`;
+                firework.style.background = `radial-gradient(circle, ${['yellow', 'orange', 'red', 'blue', 'green'][Math.floor(Math.random() * 5)]}, transparent)`;
+                document.body.appendChild(firework);
+                setTimeout(() => firework.remove(), 2000); // Remove after explosion
+            }
+        });
+    </script>
+</body>
+</html>
